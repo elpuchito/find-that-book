@@ -1,0 +1,31 @@
+{
+  "name": "find-that-book-server",
+  "version": "1.0.0",
+  "description": "Backend API for Find That Book — AI-powered library discovery",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "books",
+    "library",
+    "ai",
+    "gemini",
+    "open-library"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "axios": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
+}
