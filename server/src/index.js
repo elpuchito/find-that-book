@@ -1,6 +1,15 @@
 import express from 'express';
 import cors from 'cors';
-import 'dotenv/config';
+import { config } from 'dotenv';
+import { resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+// Load .env from the repo root (one level up from server/)
+config({ path: resolve(__dirname, '../../.env') });
+// Also try server/.env as fallback
+config({ path: resolve(__dirname, '../.env') });
+
 import searchRouter from './routes/search.js';
 
 const app = express();
