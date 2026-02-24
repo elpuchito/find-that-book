@@ -51,7 +51,7 @@ Output: {"title": "A Tale of Two Cities", "author": "Charles Dickens", "keywords
  */
 function createModel(apiKey) {
   const genAI = new GoogleGenerativeAI(apiKey);
-  return genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+  return genAI.getGenerativeModel({ model: 'gemini-3-flash-preview' });
 }
 
 /**
