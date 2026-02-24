@@ -186,16 +186,24 @@ export function rankCandidates(candidates, extracted, topN = 5) {
   // Score all candidates
   const scored = candidates.map((c) => scoreCandidate(c, extracted));
 
-  // De-duplicate by normalized title + primary author
+  // De-duplicate: for exact/contained title matches, group by normalized title alone
+  // (collapses adaptations like "The Hobbit by Charles Dixon" into the canonical edition)
+  // For near/fuzzy matches keep title+author to avoid over-collapsing different books
   const seen = new Map();
   for (const c of scored) {
-    const key = `${c.normalizedTitle || normalizeText(c.title)}||${normalizeText(c.primaryAuthor || '')}`;
+    const isTitleExact = c.titleMatchType === 'exact' || c.titleMatchType === 'contained';
+    const normTitle = c.normalizedTitle || normalizeText(c.title);
+    const key = isTitleExact
+      ? normTitle   // deduplicate adaptations of same title
+      : `${normTitle}||${normalizeText(c.primaryAuthor || '')}`;
+
     const existing = seen.get(key);
-    if (!existing || c.matchTier < existing.matchTier || 
+    if (!existing || c.matchTier < existing.matchTier ||
         (c.matchTier === existing.matchTier && c.matchScore > existing.matchScore)) {
       seen.set(key, c);
     }
   }
+
 
   const deduped = Array.from(seen.values());
 
