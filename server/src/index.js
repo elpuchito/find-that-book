@@ -16,8 +16,15 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middleware
-app.use(cors());
+const corsOptions = {
+  origin: process.env.CLIENT_URL
+    ? [process.env.CLIENT_URL, 'http://localhost:5173']
+    : true, // allow all in dev
+  methods: ['GET', 'POST'],
+};
+app.use(cors(corsOptions));
 app.use(express.json({ limit: '1mb' }));
+
 
 // Request logger
 app.use((req, _res, next) => {

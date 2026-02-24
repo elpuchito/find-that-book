@@ -2,7 +2,9 @@ import { useState } from 'react';
 import SearchBar from './components/SearchBar.jsx';
 import ResultCard from './components/ResultCard.jsx';
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api';
 
 export default function App() {
   const [isLoading, setIsLoading]   = useState(false);
