@@ -19,6 +19,13 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
+// Request logger
+app.use((req, _res, next) => {
+  console.log(`\x1b[2m${new Date().toISOString()}\x1b[0m \x1b[35m→ ${req.method} ${req.path}\x1b[0m`);
+  next();
+});
+
+
 // Routes
 app.use('/api', searchRouter);
 
